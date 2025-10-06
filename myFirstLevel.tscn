@@ -1,0 +1,46 @@
+[gd_scene load_steps=6 format=3 uid="uid://gmfftmip4e7y"]
+
+[ext_resource type="PackedScene" uid="uid://bluhqxs7066n2" path="res://square.tscn" id="1_pgosg"]
+[ext_resource type="PackedScene" uid="uid://c0k0gok4lqk3g" path="res://Goal.tscn" id="2_3g3m3"]
+
+[sub_resource type="Gradient" id="Gradient_ur1lt"]
+offsets = PackedFloat32Array(0, 0.0020491802)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_y4uic"]
+gradient = SubResource("Gradient_ur1lt")
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_pgosg"]
+distance = -130.0
+
+[node name="Node2D" type="Node2D"]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(49, 13)
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D"]
+position = Vector2(609.5, 504)
+scale = Vector2(14.984375, 1)
+texture = SubResource("GradientTexture2D_y4uic")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+position = Vector2(609.5, 504)
+scale = Vector2(14.984375, 1)
+polygon = PackedVector2Array(-32, -32, -32, 32, 32, 32, 32, -32)
+
+[node name="Player" parent="." instance=ExtResource("1_pgosg")]
+z_index = 1
+position = Vector2(249, 408)
+
+[node name="Goal" parent="." instance=ExtResource("2_3g3m3")]
+position = Vector2(472, 111)
+
+[node name="DeathPlane" type="Area2D" parent="."]
+position = Vector2(249, 408)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathPlane"]
+position = Vector2(351.00006, 296)
+scale = Vector2(51.319027, 1.6794363)
+shape = SubResource("WorldBoundaryShape2D_pgosg")
+
+[connection signal="body_entered" from="Goal" to="Player" method="_on_goal_body_entered"]
+[connection signal="body_entered" from="DeathPlane" to="Player" method="_on_death_plane_player_entered"]

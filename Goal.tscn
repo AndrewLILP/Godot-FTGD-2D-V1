@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://c0k0gok4lqk3g"]
+
+[sub_resource type="Gradient" id="Gradient_sep42"]
+offsets = PackedFloat32Array(0, 0.0020491802)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_py4ba"]
+gradient = SubResource("Gradient_sep42")
+
+[node name="Area2D" type="Area2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(623, 280)
+scale = Vector2(2.53125, 2.375)
+texture = SubResource("GradientTexture2D_py4ba")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+position = Vector2(624.9, 278.6)
+scale = Vector2(1.9941406, 1.8867188)
+polygon = PackedVector2Array(-32, -32, -32, 32, 32, 32, 32, -32)
